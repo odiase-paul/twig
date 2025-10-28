@@ -1,0 +1,38 @@
+{% extends 'base.twig' %}
+{% block content %}
+    <header class='header'>
+        <h1>
+            Edit Ticket
+        </h1>
+        <nav>
+            <a href='/tickets'>
+                Back
+            </a>
+        </nav>
+    </header>
+    <main style='margin-top:16px'>
+        <form method='post' action='/tickets?action=edit&id={{ ticket.id }}' class='card'>
+            <label>
+                Title
+                <input class='input' name='title' value='{{ ticket.title }}' />
+            </label>
+            <label>
+                Status
+                <select class='input' name='status'>
+                    <option value='open' {{ ticket.status=='open' ? 'selected' : '' }}>
+                        open
+                    </option>
+                    <option value='in_progress' {{ ticket.status=='in_progress' ? 'selected' : '' }}>
+                        in_progress
+                    </option>
+                    <option value='closed' {{ ticket.status=='closed' ? 'selected' : '' }}>
+                        closed
+                    </option>
+                </select>
+            </label>
+            <button class='btn' type='submit' style='margin-top:8px'>
+                Save
+            </button>
+        </form>
+    </main>
+{% endblock %}

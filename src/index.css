@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --font-clash-display: "Clash Display", sans-serif;
+  --font-nunito: "Nunito", sans-serif;
+  --font-raleway: "Raleway", sans-serif;
+}

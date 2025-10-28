@@ -1,0 +1,74 @@
+{% extends 'base.twig' %}
+{% block content %}
+    <div class="dashboard-top" style="">
+        <main class="hero" style='margin: 24px auto; display: flex; flex-direction: column; gap: 16px;'>
+            <header class='' style="display: flex; flex-direction: column; gap: 20px;">
+                <nav>
+                    <a class="card" href='/dashboard'>
+                        Dashboard
+                    </a>
+                </nav>
+            </header>
+            {% if error %}
+                <div style='color:red'>
+                    {{ error }}
+                </div>
+            {% endif %}
+            <form method='post' action='/tickets?action=create' style="display: flex; flex-direction: column; gap: 20px;">
+                <h3 style="text-align: center; font-weight: 600; margin-top: 10px; font-size: 1.1rem;">
+                    Create Ticket
+                </h3>
+                <label>
+                    Title
+                    <input class='input-edit' name='title' />
+                </label>
+                <label>
+                    Status
+                    <select class='input-edit' name='status'>
+                        <option value='open'>
+                            open
+                        </option>
+                        <option value='in_progress'>
+                            in_progress
+                        </option>
+                        <option value='closed'>
+                            closed
+                        </option>
+                    </select>
+                </label>
+                <button class='card' type='submit' style='margin-top: 8px; cursor: pointer;'>
+                    Create
+                </button>
+            </form>
+            <h1 style="text-align: center; font-weight: 600; margin: 10px 0;" class="heading-text-inner">
+                Tickets
+            </h1>
+            {% for t in tickets %}
+                <div class='card' style='display:flex;justify-content:space-between;align-items:center;margin-bottom:8px'>
+                    <div>
+                        <strong>
+                            {{ t.title }}
+                        </strong>
+                        <div>
+                            <small class='status-{{ t.status }}'>
+                                {{ t.status }}
+                            </small>
+                        </div>
+                    </div>
+                    <div>
+                        <a class='btn' href='/tickets?action=edit&id={{ t.id }}' style='margin-right:8px;padding:6px 8px'>
+                            Edit
+                        </a>
+                        <a href='/tickets?action=delete&id={{ t.id }}' onclick='return confirm("Delete?")'>
+                            Delete
+                        </a>
+                    </div>
+                </div>
+            {% else %}
+                <div>
+                    No tickets yet
+                </div>
+            {% endfor %}
+        </main>
+    </div>
+{% endblock %}

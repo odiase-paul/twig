@@ -1,0 +1,6 @@
+{
+  "name": "ticket-app-twig",
+  "require": {
+    "twig/twig": "^3.0"
+  }
+}

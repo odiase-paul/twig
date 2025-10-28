@@ -1,0 +1,51 @@
+{% extends 'base.twig' %}
+{% block content %}
+    <div style="margin: 40px 8px 0px; " class=" ">
+        <header>
+            <nav style="display: flex; gap: 16px;" class="font-nunito">
+                <a class="" href='/auth/login'>
+                    Login
+                </a>
+                <a class="" href='/auth/signup'>
+                    Sign up
+                </a>
+            </nav>
+        </header>
+        <main class='hero' style='margin-top:16px'>
+            <h1 style="text-align: center; font-weight: bold;" class="heading-text">
+                Ticketly
+            </h1>
+            <div style="position: relative;">
+                <div style="font-weight: 600; font-size: 1.1rem;" class="">
+                    <h2 style="text-align: center;">
+                        Manage, track, and resolve tickets
+                    </h2>
+                    <p style="text-align: center;">
+                        All in one smart dashboard built for speed and clarity
+                    </p>
+                </div>
+                <div class="flex" style='margin-top:12px; display: flex; gap: 10px; '>
+                    <a class="card" href='/auth/login' style='text-align: center;'>
+                        Login
+                    </a>
+                    <a class='card' style="display: flex;text-align: center;" href='/auth/signup'>
+                        Get Started
+                    </a>
+                </div>
+            </div>
+            <div class="circle" style="width: 100px; height: 100px; right: 10px; top: 10px; background: #4f46e5;"></div>
+            <div class="box" style="
+                width: 90px;
+                height: 90px;
+                left: 10px;
+                top: 10px;
+                background: #06b6d4;
+            "></div>
+            <div class='wave'>
+                <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="#005f99" d="M0,160L48,165.3C96,171,192,181,288,186.7C384,192,480,192,576,165.3C672,139,768,85,864,69.3C960,53,1056,75,1152,96C1248,117,1344,139,1392,149.3L1440,160V320H0Z"></path>
+                </svg>
+            </div>
+        </main>
+    </div>
+{% endblock %}

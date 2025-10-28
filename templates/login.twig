@@ -1,0 +1,33 @@
+{% extends 'base.twig' %}
+{% block content %}
+    <div style="margin: 40px 8px 0px;">
+        <main class='hero ' style='padding: 40px 16px; margin: 6px auto;'>
+            <h2 style="text-align: center; font-weight: 600; margin-bottom: 20px;" class="heading-text-inner">
+                Login
+            </h2>
+            {% if created %}
+                <div style='color:green'>
+                    Account created — please log in
+                </div>
+            {% endif %}
+            {% if error %}
+                <div style='color:red'>
+                    {{ error }}
+                </div>
+            {% endif %}
+            <form style="display: flex; flex-direction: column; gap: 20px;" method='post' action='/auth/login'>
+                <label>
+                    Username
+                    <input class='input-edit' name='username' />
+                </label>
+                <label>
+                    Password
+                    <input class='input-edit' type='password' name='password' />
+                </label>
+                <button class='card' type='submit' style='margin-top: 8px; cursor: pointer;'>
+                    Login
+                </button>
+            </form>
+        </main>
+    </div>
+{% endblock %}
